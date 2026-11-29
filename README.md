@@ -1,92 +1,124 @@
-# CPP library that does what other libraries don't
+# dpplib (CPP library that does what other libraries don't)
 
-In my programmer's life, often, I need to write my own libraries to do something more or less complex that cpp does not handle in easy mode.
-For example, to find files or directory you need to handle manually recursively, search filter, case sensitive and other logic depends of kind of search, for that, I create a few group of functions that can search, filter in name, filter in extension, recursive, select files of folder, set callback for progress, and return directly the result as list, all in only one api call.
-So, dpplib is an extension of cpp that helps to simplify use of base classes, containers ecc of CPP STL.
+dpplib is a C++ helper library that simplifies common operations not provided directly by the standard library, including recursive file searches, CSV and string handling, logging, preferences, networking and Qt integration.
 
-## Dependencies:
+In my programmer's life, I often need to write my own libraries to do something more or less complex that STL didn't in an easy way.
+For example, to find files or directory you need to handle manually recursive, search filter, case sensitive and other logic depends of kind of search, for that, I create a few set of functions that can search, filter in name, filter in extension, recursive, select files of folder, set callback for progress, and return directly the result as list, all in only one api call.
+So, dpplib is an extension to STL that helps to simplify use of base classes, containers ecc.
 
-dpplib is based on C++20 and can be used also on C++17, for fully funtionality support you need to have boost al least 1.74.
+## Requirements
 
-## Features:
+- CMake 3.28 or newer
+- A C++20 compiler
+- Boost 1.74 or newer (not required for Emscripten builds)
+- Optional: Qt 5 or Qt 6
+- Optional: Doxygen, for generating API documentation
 
-- Cross compile library: can be complied on Windows, Linux and Wasm (with emscripten but no network support).
-- Can be complied as static or shared library.
-- Qt framework extension addons.
-- Network implementations of REST client, tcp and udp sever, uri manipulation.
-- Based on cmake.
+The project is built with CMake and can produce static or shared libraries.
 
-## Base modules:
+## Features
 
-| Name         | Use                                                                                                                                                                                                           | Info                                                                            |     |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --- |
-| DChrono      | Time formatting and conversion functions                                                                                                                                                                      |                                                                                 |     |
-| DCsv         | Easy read csv strings, read fileds, convert to vector                                                                                                                                                         | Can be used as stand-alone lib                                                  |     |
-| DLog         | Easy create logging with color support. Static mode (only printout), or class mode that support formatting, log level, auto delete by numbers of files or by size                                             | Can be used as stand-alone lib                                                  |     |
-| DPath        | Contains a lot of functions for list copy, move, count, delete multiple files or folders, recursively, filtering by name and extension. Extension change, file age check, permissions...                      |                                                                                 |     |
-| DPathWatcher | An usefull class to monitor files or folders about changes, Sync or async mode                                                                                                                                |                                                                                 |     |
-| DPreferences | Class for store preferences as a tree in a json file                                                                                                                                                          |                                                                                 |     |
-| DSetiings    | A little extension for DPreferences that create a settings structure for an app and set data dir, log dir, station name, station id and last status string                                                    |                                                                                 |     |
-| DShell       | Process start sync/async, machine shutdown                                                                                                                                                                    | Qt extention addon                                                              |     |
-| DString      | All string manipulation functions that you can think: trim, cut, remove, compare, contains, starts with, end with, number conversion, format... all case sensitive controlled. String list base manipulation. |                                                                                 |     |
-| DStringGrid  | Class for manipulate a string matrix using rows columns, cells. Load and save CSV format.                                                                                                                     |                                                                                 |     |
-| DSyncFile    | A simple class to easy sync 2 files by last write date                                                                                                                                                        |                                                                                 |     |
-| DSyncWatcher | Extends use of DSyncFile adding a thread based watching for automatic sync a list couples of source and dest files to be synched (with callbacks)                                                             |                                                                                 |     |
-| DTree        | A class to rappresent a tree object with helper functions for easy read primitive or string fields. Can load and save to json format.                                                                         |                                                                                 |     |
-| DUpdate      | A class that can handle a repository for app update and can automatically do the upgrade (also if program is running)                                                                                         | Form now only folder repository is support, needs to add ftp, and https support |     |
-| DValue       | A class that store a list of string values used as **returned values** by some class in this lib.                                                                                                             | Need to be improved with generic template for storing any kind of data.         |     |
-| DVector      | Vector helpers functions to easy manipulate vectors: split, join, remove duplicate extract key or value from map.                                                                                             |                                                                                 |     |
-| DWindow      | Is a DPreferences use for store gui window position and size.                                                                                                                                                 |                                                                                 |     |
+- Windows, Linux and Emscripten/Wasm support
+- Static or shared library builds
+- Optional Qt 5/Qt 6 extension modules
+- Optional REST, UDP and URI networking modules
+- CMake package export and install support
+- Doxygen documentation support
 
-## Network modules:
+## Base modules
 
-| Name        | Use                                                                             | Info         |     |
-| ----------- | ------------------------------------------------------------------------------- | ------------ | --- |
-| DNetwork    | For now only GetHostName()                                                      |              |     |
-| DRestClient | Class to create a complete fully functionally REST Client                       |              |     |
-| DTcpServer  | Class to create a TCP server                                                    | Not complete |     |
-| DUdpServer  | Class to create an UDP server                                                   |              |     |
-| DUri        | Class for manipulating uri: encode, decode, extract parts, compose, validate... |              |     |
+| Name | Use | Notes |
+| ---- | --- | ----- |
+| DChrono | Time formatting and conversion functions | |
+| DCsv | Read CSV strings and files and convert fields to vectors | Can be used as a standalone library |
+| DLog | Create formatted logs with color support, log levels, and file retention | Can be used as a standalone library |
+| DPath | List, copy, move, count and delete files or folders recursively, with name and extension filters | |
+| DPathWatcher | Monitor files or folders for changes in synchronous or asynchronous mode | |
+| DPreferences | Store preferences as a tree in a JSON file | |
+| DSettings | Store application data paths, station information and status | |
+| DShell | Start processes synchronously or asynchronously and shut down a machine | Qt extension |
+| DString | String trimming, cutting, comparison, conversion and formatting | |
+| DStringGrid | Manipulate string matrices with rows, columns and cells | |
+| DSyncFile | Synchronize files using their last-write dates | |
+| DSyncWatcher | Automatically synchronize a list of file pairs in a background thread | |
+| DTree | Represent and manipulate a tree with primitive or string fields | Loads and saves JSON |
+| DUTF8String | UTF-8-aware string utilities | |
+| DUpdate | Handle application updates and repository-based upgrades | Folder repositories are currently supported |
+| DValue | Store lists of string values used as return values | |
+| DVector | Split and join vectors and manipulate maps and duplicate values | |
+| DWindow | Store and restore GUI window position and size | |
+
+## Network modules
+
+| Name | Use | Notes |
+| ---- | --- | ----- |
+| DNetwork | Network utilities, including `GetHostName()` | |
+| DRESTClient | Create and use a REST client | |
+| DUdpServer | Create an UDP server | |
+| DUri | Encode, decode, extract, compose and validate URIs | |
+
+Networking modules are disabled for Emscripten builds and can be disabled explicitly with `dpplib_BUILD_NET=OFF`.
 
 ## Qt modules
 
-| Name                    | Use                                                                                                                                                                     | Info |     |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | --- |
-| DFormLog                | QDialog implementation that extends DLog  functionality with a viewer.                                                                                                  |      |     |
-| DQApp                   | QApplication helper: for now only function is setStyleSheetFromFile() that can apply a style sheet to all application loading it from file                              |      |     |
-| DQCheckBoxDelegate      | QStyledItemDelegate implementation that adds a check box to a QListWidget family controls                                                                               |      |     |
-| DQLabel                 | QLabel implementation that adds double click support                                                                                                                    |      |     |
-| DQProcess               | QProcess implementations that adds:<br/>Handling of multple instances of same process .<br/>Callbacks for process ended and data present on stdout/stdin/stderr streams |      |     |
-| DQProgressBar           | QProgressBar implementation that adds progress step handling                                                                                                            |      |     |
-| DQProgressBarDelegate   | QStyledItemDelegate implementation that adds a progress bar to a QListWidget family controls                                                                            |      |     |
-| DQShell                 | DShell extension that use QProcess and  adds ShowInFolder() api that open a file manager window and automatically select the file/folder                                |      |     |
-| DQSpinnerWidget         | Widget that shows a rotating spinner                                                                                                                                    |      |     |
-| DQSpinnerWidgetDelegate | QStyledItemDelegate implementation that adds a DQSpinnerWidget to a QListWidget family controls                                                                         |      |     |
-| DQWidget                | A set of helper functions for widgets:<br/> QGridLayout: easy add, remove contents.<br/>QTabWidget: find by name.                                                       |      |     |
-| DQWindow                | A set of helper functions for windows and dialogs:<br/>Enable/disable layout and its content.<br/>Save and restore window position and size.<br/>Easy show info dialog. |      |     |
-| DSplahScreen            | QSplashScreen implementation that adds a usefull progress bar                                                                                                           |      |     |
+| Name | Use |
+| ---- | --- |
+| DFormLog | Dialog implementation that extends `DLog` with a viewer |
+| DQApp | Qt application helpers |
+| DQCheckBoxDelegate | Item delegate that adds a checkbox |
+| DQLabel | Label with double-click support |
+| DQProcess | Process handling with multiple instances and callback support |
+| DQProgressBar | Progress bar with step handling |
+| DQProgressBarDelegate | Item delegate that adds a progress bar |
+| DQShell | `DShell` extension based on `QProcess` |
+| DQSpinnerWidget | Rotating spinner widget |
+| DQSpinnerWidgetDelegate | Item delegate that adds a spinner widget |
+| DQWidget | Helpers for layouts and tab widgets |
+| DQWindow | Helpers for dialogs and window position and size |
+| DSplashScreen | Splash screen with progress bar support |
 
-## Dependencies:
-boost   ->  need
-Qt      ->  optional: if Qt is found in system, Qt features are compiled. Set DPPLIB_BUILD_QT=OFF to disable
-network ->  optional: network features are compiled by default. Set DPPLIB_BUILD_NET=OFF to disable
+Qt modules are enabled automatically when Qt 5 or Qt 6 is found. Disable them with `dpplib_BUILD_QT=OFF`.
 
-## How to build:
+## Build
 
-Install or download and build boost.
+Install Boost and, if needed, Qt 5 or Qt 6.
 
-Go to libdpp folder
+From the repository root:
 
-mkdir build
+```sh
+cmake -S . -B build
+cmake --build build --parallel
+```
 
-cd build
+To build a shared library:
 
-cmake ..
+```sh
+cmake -S . -B build -Ddpplib_BUILD_SHARED_LIBS=ON
+cmake --build build --parallel
+```
 
-build -j4
+To build and run the test suite:
 
-or simply load CmakeLists.txt file in Qt Creator IDE
+```sh
+cmake -S . -B build -Ddpplib_BUILD_TESTING=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
 
+You can also open `CMakeLists.txt` in Qt Creator.
 
+## Add dpplib to another CMake project
 
-## How to add to your project:
+From a local checkout:
+
+```cmake
+add_subdirectory(path/to/dpplib)
+target_link_libraries(my_application PRIVATE dpplib::dpplib)
+```
+
+After installing dpplib:
+
+```cmake
+find_package(dpplib CONFIG REQUIRED)
+target_link_libraries(my_application PRIVATE dpplib::dpplib)
+```
