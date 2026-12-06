@@ -499,10 +499,10 @@ void DRESTClient::PrepareHttpRequest(DRESTClient::DRequestType dReqestType)
     HttpRequest.set(http::field::content_type,HttpReqContentTypeStr);
     // Header body
     if (HttpReqHdrBodyParams.size() > 0) {
-        HttpRequest.set(http::field::body,GetReqHdrBodyAsString(HttpReqEncodeType));
+        HttpRequest.body()=GetReqHdrBodyAsString(HttpReqEncodeType);
     }
     else if (!HdrBody.empty()) {
-        HttpRequest.set(http::field::body,HdrBody);
+        HttpRequest.body()=HdrBody;
     }
     // Body
     if (HttpReqBodyParams.size() > 0) {

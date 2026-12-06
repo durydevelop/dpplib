@@ -33,16 +33,18 @@ void DUdpSession::handle_sent(const boost::system::error_code& ec, std::size_t B
     }
 }
 
-DUdpServer::DUdpServer(asio::io_service& io_service) : socket_(io_service, asio::ip::udp::endpoint(asio::ip::udp::v4(), 666)), strand_(io_service) {
+DUdpServer::DUdpServer(asio::io_context& io_context) :
+    socket_(io_context, asio::ip::udp::endpoint(asio::ip::udp::v4(), 666)),
+    strand_(asio::make_strand(io_context)) {
     OnDataRecvd=0;
     OnDataSent=0;
     OnError=0;
-    ioservice=&io_service;
+    io_context_=&io_context;
 }
 
 void DUdpServer::Run() {
     StartReceiveSession();
-    ioservice->run();
+    io_context_->run();
 }
 
 void DUdpServer::StartReceiveSession() {
@@ -51,7 +53,7 @@ void DUdpServer::StartReceiveSession() {
     socket_.async_receive_from(
             asio::buffer(session->RecvBuffer,session->BufferSize),
             session->RemoteEndpoint,
-            strand_.wrap(
+            asio::bind_executor(strand_,
                 bind(&DUdpServer::handle_receive, this,
                     session, // keep-alive of buffer/endpoint
                     std::placeholders::_1,
@@ -70,7 +72,7 @@ void DUdpServer::PostResponse(shared_session const& session, size_t len) {
     socket_.async_send_to(
         asio::buffer(session->SendBuffer,len),
         session->RemoteEndpoint,
-        strand_.wrap(bind(&DUdpServer::handle_response, this,
+        asio::bind_executor(strand_, bind(&DUdpServer::handle_response, this,
             session, // keep-alive of buffer/endpoint
             std::placeholders::_1,
             std::placeholders::_2)));

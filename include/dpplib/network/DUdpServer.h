@@ -28,7 +28,7 @@ class DUdpServer
         typedef void (*DCallbackData)(shared_session session, uint8_t*, size_t);
         typedef void (*DCallbackErr)(shared_session session, std::string);
 
-        DUdpServer(boost::asio::io_service& io_service);
+        DUdpServer(boost::asio::io_context& io_context);
         void Run();
         void SetOnDataRecvd(DCallbackData callback);
         void SetOnDataSent(DCallbackData callback);
@@ -45,8 +45,8 @@ class DUdpServer
         void handle_response(shared_session session, const boost::system::error_code& ec, std::size_t BytesRecvd);
 
         boost::asio::ip::udp::socket  socket_;
-        boost::asio::io_service::strand strand_;
-        boost::asio::io_service *ioservice;
+        boost::asio::strand<boost::asio::io_context::executor_type> strand_;
+        boost::asio::io_context *io_context_;
         DCallbackData OnDataRecvd;
         DCallbackData OnDataSent;
         DCallbackErr OnError;
